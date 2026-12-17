@@ -1,4 +1,5 @@
 import io
+import json
 from unittest.mock import patch
 
 import httpx
@@ -71,6 +72,27 @@ def test_submit_batch_hadronic(mock_api, client):
         dt=12.0,
     )
     assert result.batch_result_id == "hadronic-uuid"
+
+
+def test_submit_batch_hadronic_ec(mock_api, client):
+    route = mock_api.post("/api/modeling/batch_inference/").mock(
+        return_value=httpx.Response(202, json={"batch_result_id": "hadronic-ec-uuid"})
+    )
+    csv_file = io.BytesIO(b"frequency,flux,flux_err\n1e9,1e-12,1e-13\n")
+    result = client.modeling.submit_batch(
+        csv_file,
+        z=0.3,
+        ebl=True,
+        model_type="hadronic_ec",
+        fixed_parameters={"log_Ld": 45.0},
+        likelihood_type="poisson",
+        n_icecube=3,
+        dt=12.0,
+    )
+    assert result.batch_result_id == "hadronic-ec-uuid"
+    content = route.calls[0].request.content
+    assert b'name="model_type"\r\n\r\nhadronic_ec\r\n' in content
+    assert b'"log_Ld": 45.0' in content
 
 
 def test_submit_batch_sends_idempotency_key(mock_api, client):
@@ -406,6 +428,48 @@ def test_infer_hadronic(mock_api, client):
         },
     )
     assert isinstance(result, InferenceResult)
+    assert result.neutrino_energy == [1e14, 1e15]
+
+
+def test_infer_hadronic_ec(mock_api, client):
+    route = mock_api.post("/api/modeling/inference/").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "data": {
+                    "best": {
+                        "nu": [1e9, 1e15],
+                        "nuFnu": [1e-12, 1e-11],
+                        "neutrino_energy": [1e14, 1e15],
+                        "eFe_nu_tot": [1e-13, 1e-12],
+                    }
+                }
+            },
+        )
+    )
+    parameters = {
+        "log_B": 0.0,
+        "log_Ld": 45.0,
+        "log_MBH": 8.5,
+        "log_Le": 45.0,
+        "log_gamma_e_cut": 4.0,
+        "log_gamma_e_min": 2.0,
+        "log_gamma_p_cut": 8.0,
+        "log_Lp": 47.0,
+        "log_R": 16.0,
+        "lorentz_factor": 20.0,
+        "pe": 2.2,
+        "pp": 2.2,
+    }
+    result = client.modeling.infer(
+        z=0.3, ebl=True, model_type="hadronic_ec", parameters=parameters
+    )
+    assert json.loads(route.calls[0].request.content) == {
+        "z": 0.3,
+        "ebl": True,
+        "model_type": "hadronic_ec",
+        "parameters": parameters,
+    }
     assert result.neutrino_energy == [1e14, 1e15]
 
 

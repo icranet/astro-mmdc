@@ -163,7 +163,7 @@ Filter with `catalog=`, `filter_band=`, `mjd_min=`/`mjd_max=` and `limit=`; see 
 
 ## Quick model curve
 
-`infer()` computes one SSC, EIC or hadronic model curve from given parameters, synchronously:
+`infer()` computes one SSC, EIC, hadronic or `hadronic_ec` model curve from given parameters, synchronously:
 
 ```python
 curve = client.modeling.infer(
