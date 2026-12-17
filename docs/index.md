@@ -40,7 +40,7 @@ print(sed.source.redshift, sed.points)
     - [SED data](guides/sed.md): the SED of any sky position.
     - [Observations](guides/observations.md): the unified observations catalog (SED + lightcurve).
     - [Swift UVOT/XRT analysis](guides/swift.md): on-demand Swift analysis with the MADAM pipeline.
-    - [Blazar emission modeling](guides/modeling.md): SSC, EIC and hadronic model fits.
+    - [Blazar emission modeling](guides/modeling.md): SSC, EIC, hadronic and `hadronic_ec` model fits.
     - [Results & errors](guides/results-errors.md): working with fit results and handling errors.
     - [Advanced](guides/advanced.md): manual job control, synchronous inference, the `BatchResult` reference.
 - [API reference](api.md): every method of the five resource namespaces.

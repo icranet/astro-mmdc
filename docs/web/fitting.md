@@ -1,11 +1,11 @@
 ---
 title: "Fitting a blazar SED on mmdc.am"
-description: "Fit the SSC, EIC or lepto-hadronic model to your own blazar SED on mmdc.am with MultiNest: data file format, options, emailed result, corner plot."
+description: "Fit the SSC, EIC, lepto-hadronic or Hadronic EC model to your own blazar SED on mmdc.am with MultiNest: data file format, options, emailed result, corner plot."
 ---
 
 # Fitting your SED
 
-On [mmdc.am](https://mmdc.am/#theoreticalModeling) you can fit the SSC, EIC or hadronic model
+On [mmdc.am](https://mmdc.am/#theoreticalModeling) you can fit the SSC, EIC, hadronic or Hadronic EC model
 ([Blazar SED modeling](modeling.md)) to your own SED. The fit runs in the background with
 [MultiNest](https://arxiv.org/abs/0809.3437) (Feroz et al. 2009), which gives the posterior
 distribution of every parameter; the result is sent to you by email.
@@ -15,7 +15,7 @@ distribution of every parameter; the result is sent to you by email.
 ## In short
 
 1. **Upload SED (CSV)** in the Data card and set the **Redshift z** (and **EBL absorption**).
-2. Choose the model: **SSC**, **EIC** or **Hadronic**.
+2. Choose the model: **SSC**, **EIC**, **Hadronic** or **Hadronic EC**.
 3. Press **Fit (email)…**, check the summary, fix any parameter you know, enter your email.
 4. Press **Submit fit**. A fit usually takes 10–15 seconds (SSC), about a minute (EIC) or
    about 2 minutes (hadronic), plus any wait in the queue; the email links to the result.
@@ -98,7 +98,7 @@ the SSC and EIC models:
 
 ### Hadronic fits: the neutrino likelihood
 
-For the hadronic model the fit can also use neutrino information. Choose one:
+For the hadronic model, and for Hadronic EC in the same way, the fit can also use neutrino information. Choose one:
 
 | Option | You give | What the fit compares |
 |---|---|---|

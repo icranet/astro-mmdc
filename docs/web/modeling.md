@@ -1,6 +1,6 @@
 ---
-title: "Blazar SED modeling on mmdc.am (SSC, EIC, hadronic)"
-description: "Compute the broadband SED of a blazar on mmdc.am with the SSC, EIC or lepto-hadronic model; what every parameter means and its allowed range."
+title: "Blazar SED modeling on mmdc.am (SSC, EIC, hadronic, Hadronic EC)"
+description: "Compute the broadband SED of a blazar on mmdc.am with the SSC, EIC, lepto-hadronic or Hadronic EC model; what every parameter means and its allowed range."
 ---
 
 # Blazar SED modeling
@@ -19,7 +19,7 @@ fits the models to your own data ([Fitting your SED](fitting.md)).
 ## In short
 
 1. Set the **Redshift z** in the Data card, and tick **EBL absorption** if you want it.
-2. Choose **SSC**, **EIC** or **Hadronic**.
+2. Choose **SSC**, **EIC**, **Hadronic** or **Hadronic EC**.
 3. Enter the parameters, or use **Run model ▾ → Load example** for a tested set
    (**Load example (Mrk 421)** for SSC).
 4. Press **Run model**. The SED appears on the plot.
@@ -45,6 +45,7 @@ physical model. The trained networks are used with
 | **SSC**, synchrotron self-Compton | Electrons in one spherical blob emit synchrotron photons and up-scatter them by inverse Compton. |
 | **EIC**, external inverse Compton | As SSC, and the electrons also up-scatter photons from the broad-line region (BLR) and the dusty torus (DT). The SED also includes the thermal emission of the disk, the BLR and the torus. |
 | **Hadronic**, lepto-hadronic | Protons in the blob add the emission of their interactions, and neutrinos, to the electrons' synchrotron and SSC emission. |
+| **Hadronic EC**, hadronic with external photon fields | The hadronic model with a disk, a broad-line region (BLR) and a torus as external photon fields. In the SDK its key is `hadronic_ec`. |
 
 The hadronic model also predicts the neutrino flux, drawn as a dashed curve.
 
@@ -118,6 +119,10 @@ used, in a run or in a fit (the fields must still hold a value in their range, 1
 | p<sub>p</sub> | power-law index of the protons | 1.65 – 3.45 |
 | log γ<sub>p,max</sub> | cut-off Lorentz factor of the protons | 3 – 11 |
 | log L<sub>p</sub> | proton luminosity [erg s⁻¹] | 42 – 52 |
+
+### Hadronic EC
+
+The 12 parameters of Hadronic EC and their ranges are in the [SDK modeling guide](../guides/modeling.md#hadronic_ec-model); the website form uses the same ranges.
 
 ## Compare with data
 

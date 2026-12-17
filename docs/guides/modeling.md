@@ -1,17 +1,18 @@
 ---
 title: "Blazar emission modeling"
-description: "Fit SSC, EIC and hadronic blazar emission models to an SED with astro-mmdc: the CSV input format, validation, fixed and neutrino parameters."
+description: "Fit SSC, EIC, hadronic and hadronic_ec blazar emission models to an SED with astro-mmdc: the CSV input format, validation, fixed and neutrino parameters."
 ---
 
 # Blazar emission modeling
 
-MMDC supports three blazar broadband emission models:
+MMDC supports four blazar broadband emission models:
 
 | Model | Description | Typical fit time |
 |---|---|---|
 | `SSC` | Synchrotron Self-Compton | 10–15 s |
 | `EIC` | External Inverse Compton | about 1 min |
 | `HADRONIC` | Hadronic emission model | about 2 min |
+| `HADRONIC_EC` | Hadronic model with external photon fields (disk, BLR, torus) | several minutes |
 
 Fit times are the run on the server, without any wait in the queue. `batch_infer` and
 `wait_for_batch` return about a second after the fit ends.
@@ -91,6 +92,8 @@ result = client.modeling.batch_infer(
 
 **HADRONIC parameters:** `log_B`, `log_Le`, `log_gamma_e_cut`, `log_gamma_e_min`, `log_gamma_p_cut`, `log_Lp`, `log_R`, `lorentz_factor`, `pe`, `pp`
 
+**HADRONIC_EC parameters:** the 12 keys in [the HADRONIC_EC table below](#hadronic_ec-model)
+
 ## EIC Model Fitting
 
 ```python
@@ -135,3 +138,41 @@ result = client.modeling.batch_infer(
     y=-12.0,           # Neutrino flux log value
 )
 ```
+
+## HADRONIC_EC Model
+
+`hadronic_ec` is the hadronic model with external photon fields: a disk, the broad-line region (BLR) and a torus. The website calls it Hadronic EC. The server reads `model_type` without regard to case. The SDK sends it as given, so `infer()` and `batch_infer()` take `model_type="hadronic_ec"` like the other models.
+
+The model has 12 parameters. The ranges are those the emulator was trained on, the same as the website form:
+
+| Key | Meaning | Range |
+|---|---|---|
+| `lorentz_factor` | Doppler factor δ | 3.5 to 100 |
+| `log_B` | log10 magnetic field [G] | -3 to 3.5 |
+| `log_R` | log10 emission region radius [cm] | 14.5 to 18 |
+| `log_Le` | log10 electron luminosity [erg/s] | 42 to 49 |
+| `log_gamma_e_min` | log10 minimum electron Lorentz factor | 1.5 to 5 |
+| `log_gamma_e_cut` | log10 cut-off electron Lorentz factor | 2 to 8 |
+| `pe` | electron power-law index | 1.7 to 5 |
+| `log_Lp` | log10 proton luminosity [erg/s] | 42 to 52 |
+| `log_gamma_p_cut` | log10 cut-off proton Lorentz factor | 3 to 11 |
+| `pp` | proton power-law index | 1.6 to 3.5 |
+| `log_Ld` | log10 disk luminosity [erg/s] | 42.5 to 48 |
+| `log_MBH` | log10 black hole mass [solar masses] | 6 to 10 |
+
+`infer()` does not check these ranges. A value outside them returns a curve the emulator was not trained for. The server checks only the redshift.
+
+```python
+curve = client.modeling.infer(
+    z=0.3, ebl=True, model_type="hadronic_ec",
+    parameters={"log_B": 0.0, "log_Ld": 45.0, "log_MBH": 8.5, "log_Le": 45.0,
+                "log_gamma_e_cut": 4.0, "log_gamma_e_min": 2.0, "log_gamma_p_cut": 8.0,
+                "log_Lp": 47.0, "log_R": 16.0, "lorentz_factor": 20.0, "pe": 2.2, "pp": 2.2},
+)
+print(curve.nu, curve.nuFnu)
+print(curve.neutrino_energy, curve.eFe_nu_tot)
+```
+
+Fits of `hadronic_ec` run in the hadronic pool. The neutrino likelihood options of the hadronic model (`likelihood_type`, `n_icecube`, `dt`, `x1`, `x2`, `y`) apply to it in the same way.
+
+The server sets the `hadronic_ec` spectrum to zero above the first up-turn past 1e28 Hz. A client cannot change this.

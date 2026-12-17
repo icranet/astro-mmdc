@@ -130,7 +130,7 @@ print(result.nu)       # Frequency values
 print(result.nuFnu)    # Flux values (nu * F_nu)
 ```
 
-Works with all model types — SSC, EIC, and hadronic:
+Works with all model types: SSC, EIC, hadronic and `hadronic_ec`:
 
 ```python
 # EIC inference
@@ -163,7 +163,7 @@ result.status                     # Job status reported by the server (str or No
 result.data                       # Model curve data points (dict)
 result.best_parameters            # Best-fit parameters (dict of name -> {value, error})
 result.fixed_parameters           # Fixed parameters (dict of name -> {value, error})
-result.model_type                 # "SSC", "EIC", or "HADRONIC"
+result.model_type                 # "SSC", "EIC", "Hadronic" or "Hadronic_EC"
 result.z                          # Redshift
 result.pdf_link                   # URL to PDF report
 result.csv_best_parameters_link   # URL to best-fit parameters CSV

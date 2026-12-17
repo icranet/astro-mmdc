@@ -44,7 +44,7 @@ class ModelingResource:
         """Run synchronous model inference.
 
         Returns the model spectrum immediately (no queuing).
-        Supports SSC, EIC, and hadronic model types.
+        Supports SSC, EIC, hadronic and hadronic_ec model types.
 
         Parameters
         ----------
@@ -53,7 +53,7 @@ class ModelingResource:
         ebl : bool
             Whether to apply EBL absorption correction.
         model_type : str
-            Model type: ``"SSC"``, ``"EIC"``, or ``"hadronic"``.
+            Model type: ``"SSC"``, ``"EIC"``, ``"hadronic"`` or ``"hadronic_ec"``.
         parameters : dict[str, float]
             Model parameters. Keys depend on model_type:
 
@@ -63,6 +63,7 @@ class ModelingResource:
             * **hadronic**: ``log_B``, ``log_Le``, ``log_gamma_e_min``,
               ``log_gamma_e_cut``, ``log_gamma_p_cut``, ``log_Lp``, ``log_R``,
               ``lorentz_factor``, ``pe``, ``pp``
+            * **hadronic_ec**: the hadronic keys + ``log_Ld``, ``log_MBH``
         """
         payload = {
             "z": z,
@@ -104,7 +105,10 @@ class ModelingResource:
         x2: float | None = None,
         y: float | None = None,
     ) -> BatchSubmission:
-        """Submit a batch inference job. Returns the batch_result_id."""
+        """Submit a batch inference job. Returns the batch_result_id.
+
+        ``model_type`` is ``"SSC"``, ``"EIC"``, ``"hadronic"`` or ``"hadronic_ec"``.
+        """
         fobj, should_close = _open_file(file)
         try:
             # Buffer the CSV so a retried request resends identical content
@@ -225,7 +229,10 @@ class ModelingResource:
         poll_interval: float = 5.0,
         max_minutes: float = 8.0,
     ) -> BatchResult:
-        """Submit a batch inference job and wait for completion."""
+        """Submit a batch inference job and wait for completion.
+
+        ``model_type`` is ``"SSC"``, ``"EIC"``, ``"hadronic"`` or ``"hadronic_ec"``.
+        """
         submission = self.submit_batch(
             file,
             z=z,

@@ -7,6 +7,11 @@ description: "What changed in each astro-mmdc Python SDK release, newest first: 
 
 Release notes for every version are on [GitHub Releases](https://github.com/icranet/astro-mmdc/releases).
 
+## 0.2.17
+
+- Docs: the `hadronic_ec` model (the hadronic model with external photon fields: disk, BLR, torus; "Hadronic EC" on the website) is documented, with its 12 parameters and ranges. `infer()`, `submit_batch()` and `batch_infer()` already took it as `model_type`. No code changed.
+- Docs: the SDK is listed in the Astrophysics Source Code Library as [ascl:2610.006](https://ascl.net/2610.006).
+
 ## 0.2.16
 
 - `client.catalogs.autocomplete()` takes `timeout`, for interactive callers with their own fallback: each attempt, retries included, is limited to the time left, so the call returns in about `timeout` seconds (a bit under twice that at worst, as connect and read are separate phases). Catch `httpx.TransportError` and `MMDCError`. `None`, the default, still waits up to 75 s per request and 150 s in all.

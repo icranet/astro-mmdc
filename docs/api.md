@@ -32,8 +32,8 @@ Every public method of the five resource namespaces on an `MMDC` client. The [gu
 | `submit_batch(file, z, ebl, model_type, ...)` | Submit batch inference job |
 | `get_batch_result(batch_result_id)` | Get current job result |
 | `wait_for_batch(batch_result_id, poll_interval=5, max_minutes=8)` | Wait until the job completes; the server holds each request up to 25 s, so the result arrives about a second after the fit ends |
-| `batch_infer(file, z, ebl, model_type, ...)` | Submit and wait |
-| `infer(z, ebl, model_type, parameters)` | Synchronous model inference |
+| `batch_infer(file, z, ebl, model_type, ...)` | Submit and wait; `model_type` as for `infer` |
+| `infer(z, ebl, model_type, parameters)` | Synchronous model inference; `model_type` is `SSC`, `EIC`, `hadronic` or `hadronic_ec` |
 | `csv_to_json(file)` | Convert CSV to JSON format |
 
 ## `client.observations`
