@@ -1,6 +1,6 @@
 ---
 title: "Blazar emission modeling"
-description: "Fit SSC, EIC and hadronic blazar emission models to an SED with astro-mmdc: the CSV input format, validation, fixed and neutrino parameters."
+description: "Fit SSC, EIC, hadronic and hadronic_ec blazar emission models to an SED with astro-mmdc: the CSV input format, validation, fixed and neutrino parameters."
 ---
 
 # Blazar emission modeling
@@ -12,7 +12,7 @@ MMDC supports four blazar broadband emission models:
 | `SSC` | Synchrotron Self-Compton | 10–15 s |
 | `EIC` | External Inverse Compton | about 1 min |
 | `HADRONIC` | Hadronic emission model | about 2 min |
-| `hadronic_ec` | Hadronic model with external photon fields (disk, BLR, torus) | not stated |
+| `HADRONIC_EC` | Hadronic model with external photon fields (disk, BLR, torus) | several minutes |
 
 Fit times are the run on the server, without any wait in the queue. `batch_infer` and
 `wait_for_batch` return about a second after the fit ends.
@@ -92,7 +92,7 @@ result = client.modeling.batch_infer(
 
 **HADRONIC parameters:** `log_B`, `log_Le`, `log_gamma_e_cut`, `log_gamma_e_min`, `log_gamma_p_cut`, `log_Lp`, `log_R`, `lorentz_factor`, `pe`, `pp`
 
-**hadronic_ec parameters:** the 12 keys in [the table below](#the-hadronic_ec-model)
+**HADRONIC_EC parameters:** the 12 keys in [the HADRONIC_EC table below](#hadronic_ec-model)
 
 ## EIC Model Fitting
 
@@ -139,7 +139,7 @@ result = client.modeling.batch_infer(
 )
 ```
 
-## The hadronic_ec model
+## HADRONIC_EC Model
 
 `hadronic_ec` is the hadronic model with external photon fields: a disk, the broad-line region (BLR) and a torus. The website calls it Hadronic EC. The server reads `model_type` without regard to case. The SDK sends it as given, so `infer()` and `batch_infer()` take `model_type="hadronic_ec"` like the other models.
 

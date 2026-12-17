@@ -163,7 +163,7 @@ result.status                     # Job status reported by the server (str or No
 result.data                       # Model curve data points (dict)
 result.best_parameters            # Best-fit parameters (dict of name -> {value, error})
 result.fixed_parameters           # Fixed parameters (dict of name -> {value, error})
-result.model_type                 # "SSC", "EIC", "HADRONIC" or "hadronic_ec"
+result.model_type                 # "SSC", "EIC", "Hadronic" or "Hadronic_EC"
 result.z                          # Redshift
 result.pdf_link                   # URL to PDF report
 result.csv_best_parameters_link   # URL to best-fit parameters CSV

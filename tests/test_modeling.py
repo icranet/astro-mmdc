@@ -93,6 +93,9 @@ def test_submit_batch_hadronic_ec(mock_api, client):
     content = route.calls[0].request.content
     assert b'name="model_type"\r\n\r\nhadronic_ec\r\n' in content
     assert b'"log_Ld": 45.0' in content
+    assert b'name="likelihood_type"\r\n\r\npoisson\r\n' in content
+    assert b'name="n_icecube"\r\n\r\n3\r\n' in content
+    assert b'name="dt"\r\n\r\n12.0\r\n' in content
 
 
 def test_submit_batch_sends_idempotency_key(mock_api, client):

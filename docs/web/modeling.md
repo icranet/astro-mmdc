@@ -47,7 +47,7 @@ physical model. The trained networks are used with
 | **Hadronic**, lepto-hadronic | Protons in the blob add the emission of their interactions, and neutrinos, to the electrons' synchrotron and SSC emission. |
 | **Hadronic EC**, hadronic with external photon fields | The hadronic model with a disk, a broad-line region (BLR) and a torus as external photon fields. In the SDK its key is `hadronic_ec`. |
 
-The hadronic model also predicts the neutrino flux, drawn as a dashed curve. A call to `infer()` for `hadronic_ec` returns a neutrino curve too.
+The hadronic model also predicts the neutrino flux, drawn as a dashed curve.
 
 ## Redshift, distance and EBL
 
@@ -122,7 +122,7 @@ used, in a run or in a fit (the fields must still hold a value in their range, 1
 
 ### Hadronic EC
 
-The 12 parameters of Hadronic EC and their ranges are in the [SDK modeling guide](../guides/modeling.md#the-hadronic_ec-model); the website form uses the same ranges.
+The 12 parameters of Hadronic EC and their ranges are in the [SDK modeling guide](../guides/modeling.md#hadronic_ec-model); the website form uses the same ranges.
 
 ## Compare with data
 
